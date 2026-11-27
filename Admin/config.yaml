@@ -1,0 +1,31 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "portfolio"
+    label: "Photo Gallery"
+    files:
+      - label: "Gallery Photos"
+        name: "gallery"
+        file: "gallery.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "Photo Title", name: "title", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "Macro & Insects", value: "macro" }
+                  - { label: "Wildlife", value: "wildlife" }
+                  - { label: "Habitats & Nature", value: "landscape" }
+              - { label: "Image File", name: "image", widget: "image" }
+              - { label: "Camera / EXIF Info", name: "exif", widget: "string", default: "RAW • Natural Light" }
+              - { label: "Description", name: "desc", widget: "text" }

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Macro and wildlife photography portfolio by Akash Wagh. Exploring insects, biodiversity, and nature in extreme detail.">
+  <title>MicroRealm | Macro & Wildlife Photography</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            dark: {
+              900: '#090d0b',
+              800: '#0f1713',
+              700: '#16231c',
+              600: '#213329',
+            },
+            emerald: {
+              accent: '#10b981',
+              glow: '#059669',
+              light: '#34d399',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass-nav {
+      background: rgba(15, 23, 19, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 185, 129, 0.12);
+    }
+    .glass-card {
+      background: rgba(22, 35, 28, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.2);
+    }
+    .text-glow {
+      text-shadow: 0 0 24px rgba(16, 185, 129, 0.4);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-dark-900 text-gray-200 font-sans antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- FLOATING NAVBAR -->
+  <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+    <nav class="glass-nav rounded-full px-6 py-3 flex items-center justify-between w-full max-w-5xl shadow-2xl transition-all duration-300">
+      <a href="#hero" class="flex items-center gap-2.5 text-white font-bold tracking-tight text-lg group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-dark-900 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-camera text-xs"></i>
+        </span>
+        <span class="tracking-wide">MICRO<span class="text-emerald-400">REALM</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#hero" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="#gallery" class="hover:text-emerald-400 transition-colors">Gallery</a>
+        <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="#services" class="hover:text-emerald-400 transition-colors">Licensing & Prints</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Inquiries</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-dark-900 font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/30">
+          Inquire <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 text-lg focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden fixed inset-x-4 top-20 z-40 glass-nav rounded-2xl p-6 flex-col gap-4 text-center md:hidden border border-emerald-500/20 shadow-2xl">
+    <a href="#hero" class="mobile-link text-gray-200 py-2 hover:text-emerald-400 font-medium">Home</a>
+    <a href="#gallery" class="mobile-link text-gray-200 py-2 hover:text-emerald-400 font-medium">Gallery</a>
+    <a href="#about" class="mobile-link text-gray-200 py-2 hover:text-emerald-400 font-medium">About</a>
+    <a href="#services" class="mobile-link text-gray-200 py-2 hover:text-emerald-400 font-medium">Licensing & Prints</a>
+    <a href="#contact" class="mobile-link text-gray-200 py-2 hover:text-emerald-400 font-medium">Contact</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-teal-800/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="relative max-w-4xl mx-auto text-center z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6 shadow-inner">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Macro & Wildlife Exploration
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
+        Unveiling the <br class="hidden sm:inline" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400 text-glow">
+          Unseen Micro-World
+        </span>
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto font-normal leading-relaxed mb-10">
+        From the compound eyes of a camouflaged mantis to tiny pollinators on wild blooms. Capturing everyday biodiversity in intimate detail and natural light.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#gallery" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-dark-900 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5">
+          Explore The Gallery
+        </a>
+        <a href="#services" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-card hover:bg-dark-700 text-gray-200 font-semibold text-sm tracking-wide transition-all border border-gray-700 hover:border-emerald-500/50">
+          Licensing & Commercial Use
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto mt-16 pt-10 border-t border-gray-800/80 text-center">
+        <div>
+          <p class="text-2xl font-bold text-white">Macro</p>
+          <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Extreme Detail</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-emerald-400">100%</p>
+          <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Wild & Authentic</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-white">RAW</p>
+          <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Master Edits</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-2">Curated Folio</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">The Photographic Archive</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2 p-1.5 rounded-xl bg-dark-800 border border-gray-800" id="filter-container">
+        <button class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500 text-dark-900" data-filter="all">
+          All Works
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" data-filter="macro">
+          Macro & Insects
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" data-filter="wildlife">
+          Wildlife
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" data-filter="landscape">
+          Habitats & Nature
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Gallery Grid populated from gallery.json -->
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-gray-400 text-sm col-span-full text-center py-12">Loading gallery...</p>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-24 px-6 bg-dark-800/50 border-y border-gray-800/80">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-5 relative">
+        <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden border border-emerald-500/20 shadow-2xl relative bg-dark-900">
+          <img src="/images/mantis.jpg" 
+               alt="Bark Mantis Field Portrait" 
+               class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span class="text-xs font-semibold text-emerald-400 uppercase tracking-widest">Field Documentation</span>
+            <p class="text-sm text-gray-200 mt-1 font-medium">"True wonder doesn't require a ticket across the world; it lives beneath the nearest leaf."</p>
+          </div>
+        </div>
+        <div class="absolute -bottom-5 -right-5 glass-card px-5 py-3 rounded-2xl hidden sm:flex items-center gap-3 border border-emerald-500/30">
+          <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+          <span class="text-xs text-white font-semibold">Field Base: Mumbai & Maharashtra</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4">
+          Behind The Lens • Akash Wagh
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-6">
+          Documenting Earth’s Smallest, Most Complex Architects.
+        </h2>
+        
+        <p class="text-gray-300 leading-relaxed mb-6 font-normal">
+          While most cameras point toward the skyline or distant horizons, I point mine straight into leaf litter, tree bark, and wild foliage. What appears to be an everyday mantis, seed bug, or fly is an evolutionary marvel engineered across millions of years.
+        </p>
+
+        <p class="text-gray-400 leading-relaxed mb-8 text-sm">
+          Combining patient field observation with non-destructive RAW post-processing, my work highlights the intricate textures and colors of insects and native habitats. All subjects are photographed strictly alive and undisturbed in their natural environments.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="p-3.5 rounded-xl bg-dark-900/80 border border-gray-800">
+            <i class="fa-solid fa-leaf text-emerald-400 mb-2"></i>
+            <h4 class="text-xs font-bold text-white uppercase">100% Ethical</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Zero harm or disturbance</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-dark-900/80 border border-gray-800">
+            <i class="fa-solid fa-sliders text-emerald-400 mb-2"></i>
+            <h4 class="text-xs font-bold text-white uppercase">RAW Workflow</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Natural color & detail</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-dark-900/80 border border-gray-800">
+            <i class="fa-solid fa-certificate text-emerald-400 mb-2"></i>
+            <h4 class="text-xs font-bold text-white uppercase">High-Res Files</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Ready for digital & print</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES & LICENSING -->
+  <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-2">Commercial & Collectors</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Licensing, Prints & Media</h2>
+      <p class="text-gray-400 mt-3 text-sm">High-resolution macro and nature imagery available for editorial features, educational media, and custom prints.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-6 border border-emerald-500/20">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Fine Art Prints</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            High-resolution archival prints tailored for home studios, workspaces, and nature-inspired interiors.
+          </p>
+          <ul class="text-xs text-gray-300 space-y-2.5 mb-8">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Custom sizing options</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Color-calibrated masters</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Direct delivery across India</li>
+          </ul>
+        </div>
+        <a href="#contact" class="w-full text-center py-3 rounded-xl bg-dark-700 hover:bg-dark-600 text-emerald-400 font-semibold text-xs tracking-wider uppercase border border-emerald-500/30 transition-colors">
+          Inquire Print Options
+        </a>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 relative border-emerald-500/40 shadow-xl shadow-emerald-500/10">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-emerald-500 text-dark-900 font-bold text-[10px] tracking-widest uppercase rounded-full">
+          Most Requested
+        </span>
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-6 border border-emerald-500/30">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Stock & Editorial Licensing</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Royalty-free and custom commercial licensing for articles, educational content, websites, and digital publications.
+          </p>
+          <ul class="text-xs text-gray-300 space-y-2.5 mb-8">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Full-resolution JPEG / TIFF delivery</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Available via Adobe Stock & Shutterstock</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Fast digital turnaround</li>
+          </ul>
+        </div>
+        <a href="#contact" class="w-full text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-900 font-bold text-xs tracking-wider uppercase transition-colors shadow-lg shadow-emerald-500/20">
+          Request License Rights
+        </a>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-6 border border-emerald-500/20">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Collaborations & Projects</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Open to collaborating on biodiversity documentation, macro gear testing, and nature storytelling projects.
+          </p>
+          <ul class="text-xs text-gray-300 space-y-2.5 mb-8">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Mobile macro accessory reviews</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Short-form nature visuals</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i> Local field assignments</li>
+          </ul>
+        </div>
+        <a href="#contact" class="w-full text-center py-3 rounded-xl bg-dark-700 hover:bg-dark-600 text-emerald-400 font-semibold text-xs tracking-wider uppercase border border-emerald-500/30 transition-colors">
+          Discuss Project
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INQUIRY / CONTACT SECTION -->
+  <section id="contact" class="py-24 px-6 bg-dark-800/40 border-t border-gray-800/80">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <div>
+            <p class="text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-2">Get In Touch</p>
+            <h2 class="text-3xl font-bold text-white tracking-tight mb-4">Let's Bring The Micro-World To Life</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-8">
+              Whether you need image licensing, custom prints, or collaboration inquiries, send a message directly below.
+            </p>
+
+            <div class="space-y-4 text-sm text-gray-300">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-dark-700 flex items-center justify-center text-emerald-400 border border-gray-700">
+                  <i class="fa-regular fa-envelope"></i>
+                </span>
+                <div>
+                  <p class="text-xs text-gray-400">Direct Email</p>
+                  <a href="mailto:awagh0985@gmail.com" class="text-white font-medium hover:text-emerald-400 transition-colors">awagh0985@gmail.com</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-dark-700 flex items-center justify-center text-emerald-400 border border-gray-700">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+                <div>
+                  <p class="text-xs text-gray-400">Field Studio Base</p>
+                  <p class="text-white font-medium">Mumbai & Maharashtra, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-8 border-t border-gray-800">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Platforms & Stock</p>
+            <div class="flex items-center gap-3">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-dark-700 hover:bg-emerald-500 hover:text-dark-900 text-gray-300 flex items-center justify-center transition-all" aria-label="Instagram">
+                <i class="fa-brands fa-instagram text-base"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-dark-700 hover:bg-emerald-500 hover:text-dark-900 text-gray-300 flex items-center justify-center transition-all" aria-label="YouTube">
+                <i class="fa-brands fa-youtube text-base"></i>
+              </a>
+              <a href="https://stock.adobe.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-dark-700 hover:bg-emerald-500 hover:text-dark-900 text-gray-300 flex items-center justify-center transition-all font-bold text-xs" aria-label="Adobe Stock">
+                St
+              </a>
+              <a href="https://shutterstock.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-dark-700 hover:bg-emerald-500 hover:text-dark-900 text-gray-300 flex items-center justify-center transition-all font-bold text-xs" aria-label="Shutterstock">
+                SS
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Netlify Contact Form -->
+        <div class="md:col-span-7">
+          <form id="contact-form" name="contact" method="POST" data-netlify="true" class="glass-card p-8 rounded-2xl border border-gray-800 space-y-4">
+            <input type="hidden" name="form-name" value="contact" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Full Name</label>
+                <input type="text" name="name" required placeholder="Your Name" class="w-full bg-dark-900/90 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition-colors">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Email Address</label>
+                <input type="email" name="email" required placeholder="you@domain.com" class="w-full bg-dark-900/90 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Subject / Interest</label>
+              <select name="subject" class="w-full bg-dark-900/90 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                <option value="licensing">Commercial Media Licensing</option>
+                <option value="print">Fine Art Print Inquiry</option>
+                <option value="collaboration">Brand Collaboration / Review</option>
+                <option value="other">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Project Details & Message</label>
+              <textarea name="message" rows="4" required placeholder="Tell me about your publication, print size preference, or project..." class="w-full bg-dark-900/90 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-900 font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-6 border-t border-gray-800 text-center text-xs text-gray-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-gray-300 font-bold tracking-wider">MICROREALM • AKASH WAGH</span>
+      </div>
+      <p>© 2026 All Rights Reserved. Ethical wildlife documentation.</p>
+      <div class="flex items-center gap-4 text-gray-400">
+        <a href="/admin/" class="hover:text-emerald-400 transition-colors">Admin</a>
+        <span>•</span>
+        <a href="#hero" class="hover:text-emerald-400 transition-colors">Back to Top <i class="fa-solid fa-arrow-up text-[10px]"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden flex-col md:flex-row items-center justify-center p-4 sm:p-8 transition-opacity duration-300 opacity-0">
+    <button id="lightbox-close" class="absolute top-6 right-6 text-gray-400 hover:text-white text-2xl z-50 w-10 h-10 rounded-full bg-dark-800/80 flex items-center justify-center border border-gray-700">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="max-w-6xl w-full h-full max-h-[90vh] flex flex-col md:flex-row gap-8 items-center justify-center">
+      <div class="w-full md:w-2/3 h-[50vh] md:h-full flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Enlarged macro photograph" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl">
+      </div>
+
+      <div class="w-full md:w-1/3 glass-card rounded-2xl p-6 border border-emerald-500/20 text-left">
+        <span id="lightbox-category" class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-1 block">Macro</span>
+        <h3 id="lightbox-title" class="text-2xl font-bold text-white mb-3">Photo Title</h3>
+        
+        <p id="lightbox-desc" class="text-sm text-gray-300 leading-relaxed mb-6 font-normal">
+          Description
+        </p>
+
+        <div class="bg-dark-900/90 rounded-xl p-4 border border-gray-800 mb-6 space-y-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-emerald-400"></i> Exposure / Metadata
+          </p>
+          <p id="lightbox-exif" class="font-mono text-emerald-300 text-xs tracking-wide">
+            RAW • Natural Light
+          </p>
+        </div>
+
+        <a href="#contact" id="lightbox-cta" class="w-full block text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-900 font-bold text-xs uppercase tracking-wider transition-all">
+          Request Print / License
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE JAVASCRIPT -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
+
+    // 2. Load Gallery Photos Dynamically from gallery.json
+    const galleryGrid = document.getElementById('gallery-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let allPhotos = [];
+
+    const categoryLabels = {
+      macro: 'Macro Photography',
+      wildlife: 'Wildlife',
+      landscape: 'Habitats & Nature'
+    };
+
+    function renderGallery(filterValue = 'all') {
+      const filtered = filterValue === 'all'
+        ? allPhotos
+        : allPhotos.filter(p => p.category === filterValue);
+
+      if (filtered.length === 0) {
+        galleryGrid.innerHTML = '<p class="text-gray-400 text-sm col-span-full text-center py-12">No photos in this category yet.</p>';
+        return;
+      }
+
+      galleryGrid.innerHTML = filtered.map(photo => `
+        <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer glass-card aspect-[4/5] bg-dark-800 transition-all duration-300"
+             data-category="${photo.category}"
+             data-title="${photo.title.replace(/"/g, '&quot;')}"
+             data-exif="${(photo.exif || '').replace(/"/g, '&quot;')}"
+             data-desc="${(photo.desc || '').replace(/"/g, '&quot;')}"
+             data-src="${photo.image}">
+          <img src="${photo.image}" 
+               alt="${photo.title.replace(/"/g, '&quot;')}" 
+               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+               loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-1">${categoryLabels[photo.category] || 'Photography'}</span>
+            <h3 class="text-lg font-bold text-white mb-2">${photo.title}</h3>
+            <p class="text-xs text-gray-300 font-mono flex items-center gap-2">
+              <i class="fa-solid fa-camera text-emerald-400"></i> ${photo.exif || ''}
+            </p>
+          </div>
+        </div>
+      `).join('');
+
+      attachLightboxListeners();
+    }
+
+    fetch('/gallery.json')
+      .then(res => res.json())
+      .then(data => {
+        allPhotos = data.photos || [];
+        renderGallery('all');
+      })
+      .catch(() => {
+        galleryGrid.innerHTML = '<p class="text-gray-400 text-sm col-span-full text-center py-12">Unable to load gallery items.</p>';
+      });
+
+    // 3. Filter Button Logic
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-emerald-500', 'text-dark-900');
+          btn.classList.add('text-gray-400');
+        });
+        button.classList.add('bg-emerald-500', 'text-dark-900');
+        button.classList.remove('text-gray-400');
+        renderGallery(button.getAttribute('data-filter'));
+      });
+    });
+
+    // 4. Lightbox Modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxExif = document.getElementById('lightbox-exif');
+    const lightboxCategory = document.getElementById('lightbox-category');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxCta = document.getElementById('lightbox-cta');
+
+    function attachLightboxListeners() {
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => {
+          lightboxImg.src = item.getAttribute('data-src');
+          lightboxTitle.innerText = item.getAttribute('data-title');
+          lightboxDesc.innerText = item.getAttribute('data-desc');
+          lightboxExif.innerText = item.getAttribute('data-exif');
+          lightboxCategory.innerText = item.getAttribute('data-category').toUpperCase();
+
+          lightbox.classList.remove('hidden');
+          setTimeout(() => {
+            lightbox.classList.remove('opacity-0');
+          }, 10);
+        });
+      });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('opacity-0');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightboxImg.src = '';
+      }, 300);
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxCta.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    // 5. Redirect to /admin after accepting Netlify Identity invite
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
