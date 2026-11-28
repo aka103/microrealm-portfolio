@@ -8,19 +8,18 @@
       "desc": "Eye-level portrait of a bark mantis blending into dry forest-floor leaf litter."
     },
     {
-      "title": "Red Seed Bug on Wild Bloom",
-      "category": "macro",
-      "image": "/image/Red-Bug.jpg",
-      "exif": "RAW • Natural Light",
-      "desc": "A vibrant red seed bug perched delicately on translucent dandelion-like seed filaments."
-    },
-    {
       "title": "Compound Eye Study",
       "category": "macro",
       "image": "/image/Fly.jpg",
       "exif": "RAW • Leaf Canopy",
       "desc": "Close-up study of a red-eyed fly resting along the central vein of a sunlit green leaf."
+    },
+    {
+      "exif": "RAW • Natural Light",
+      "image": "/image/Red_Bug.jpg",
+      "title": "Reb_bug on polan ",
+      "category": "macro",
+      "desc": "Close-up study of a red bug resting along the polan."
     }
   ]
 }
- 
